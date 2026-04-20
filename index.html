@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVALUACIÓN TIC - 30 PREGUNTAS</title>
+  <style>
+    :root{
+      --azul:#0b4f8a;
+      --azul2:#1f6fb2;
+      --fondo:#f3f7fc;
+      --borde:#d9e6f2;
+      --texto:#1f2937;
+      --verde:#198754;
+      --rojo:#c62828;
+      --gris:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--fondo);
+      color:var(--texto);
+    }
+    .contenedor{
+      max-width:1000px;
+      margin:0 auto;
+      padding:20px;
+    }
+    .encabezado{
+      background:#fff;
+      border:2px solid var(--borde);
+      border-radius:18px;
+      padding:28px 24px;
+      box-shadow:0 8px 20px rgba(11,79,138,.08);
+      margin-bottom:18px;
+    }
+    .encabezado h1{
+      margin:0;
+      text-align:center;
+      color:var(--azul);
+      font-size:32px;
+      letter-spacing:.3px;
+    }
+    .encabezado h2{
+      margin:10px 0 0 0;
+      text-align:center;
+      color:var(--azul2);
+      font-size:18px;
+      font-weight:700;
+    }
+    .encabezado p{
+      margin:14px 0 0 0;
+      line-height:1.7;
+      text-align:justify;
+    }
+    .datos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:12px;
+      margin-top:18px;
+    }
+    .dato{
+      background:#f8fbff;
+      border-left:4px solid var(--azul2);
+      padding:12px;
+      border-radius:12px;
+      font-size:14px;
+    }
+    .barra{
+      position:sticky;
+      top:10px;
+      z-index:20;
+      background:#fff;
+      border:2px solid var(--borde);
+      border-radius:14px;
+      padding:14px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+      box-shadow:0 8px 18px rgba(11,79,138,.08);
+    }
+    .tiempo{
+      font-size:28px;
+      font-weight:800;
+      color:var(--azul);
+    }
+    .progreso{
+      font-size:15px;
+      color:var(--gris);
+      font-weight:700;
+    }
+    .pregunta{
+      background:#fff;
+      border:2px solid #e2ebf5;
+      border-radius:16px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 4px 12px rgba(11,79,138,.05);
+    }
+    .pregunta h3{
+      margin:0 0 10px 0;
+      color:var(--azul);
+      font-size:21px;
+    }
+    .enunciado{
+      background:#f7fbff;
+      border-left:4px solid var(--azul2);
+      padding:12px 14px;
+      border-radius:10px;
+      margin-bottom:12px;
+      line-height:1.6;
+      font-weight:700;
+    }
+    .opcion{
+      display:block;
+      border:1px solid #d6e2ef;
+      border-radius:11px;
+      padding:12px;
+      margin:8px 0;
+      cursor:pointer;
+      transition:.2s;
+      background:#fff;
+    }
+    .opcion:hover{
+      background:#f1f7ff;
+      border-color:#9fc3e5;
+    }
+    .opcion input{
+      margin-right:10px;
+    }
+    .acciones{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin:24px 0 40px;
+    }
+    button{
+      border:none;
+      border-radius:12px;
+      padding:14px 24px;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .btn-principal{
+      background:var(--azul);
+      color:#fff;
+    }
+    .btn-principal:hover{background:#083c69}
+    .btn-secundario{
+      background:#eaf3fc;
+      color:var(--azul);
+    }
+    .btn-secundario:hover{background:#dcecfb}
+    .resultado{
+      display:none;
+      background:#fff;
+      border:2px solid var(--borde);
+      border-radius:18px;
+      padding:24px;
+      margin-bottom:30px;
+      box-shadow:0 8px 20px rgba(11,79,138,.08);
+    }
+    .resultado h2{
+      margin-top:0;
+      color:var(--azul);
+      text-align:center;
+      font-size:30px;
+    }
+    .nota{
+      text-align:center;
+      font-size:58px;
+      font-weight:900;
+      color:var(--azul);
+      margin:8px 0;
+    }
+    .retro{
+      text-align:center;
+      font-size:22px;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+    .detalle{
+      text-align:center;
+      color:var(--gris);
+      margin-bottom:24px;
+    }
+    .revision{
+      border:1px solid #dce7f2;
+      border-radius:12px;
+      padding:14px;
+      margin-bottom:12px;
+      background:#fcfdff;
+    }
+    .correcta{color:var(--verde);font-weight:800}
+    .incorrecta{color:var(--rojo);font-weight:800}
+    .mensaje{
+      background:#f5fbf7;
+      border-left:4px solid var(--verde);
+      padding:16px;
+      border-radius:10px;
+      line-height:1.6;
+      margin-top:18px;
+    }
+    .pie{
+      text-align:center;
+      color:var(--gris);
+      font-size:13px;
+      margin-top:12px;
+    }
+    @media print{
+      .barra,.acciones{display:none}
+      body{background:#fff}
+      .pregunta,.encabezado,.resultado{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <section class="encabezado">
+      <h1>EVALUACIÓN SOBRE USO PEDAGÓGICO DE LAS TECNOLOGÍAS</h1>
+      <h2>30 PREGUNTAS TEÓRICAS BASADAS EN EL DOCUMENTO DEL MINERD</h2>
+      <p>
+        Este instrumento fue elaborado a partir del documento <b>“Orientaciones Generales para Uso Pedagógico de las Tecnologías en los Centros Educativos”</b>.
+        La evaluación recoge contenidos sobre integración curricular de las TIC, objetivos del documento, rol del equipo de gestión, funciones del docente de tecnología,
+        aspectos curriculares, recursos tecnológicos y digitales, inclusión, accesibilidad, conectividad y orientaciones por niveles educativos.
+      </p>
+      <div class="datos">
+        <div class="dato"><b>Tipo:</b> Prueba interactiva en HTML</div>
+        <div class="dato"><b>Cantidad:</b> 30 preguntas</div>
+        <div class="dato"><b>Duración:</b> 25 minutos</div>
+        <div class="dato"><b>Modalidad:</b> Selección múltiple</div>
+      </div>
+      <div class="pie">Basada en el documento del MINERD sobre uso pedagógico de las tecnologías.</div>
+    </section>
+
+    <section class="barra">
+      <div class="tiempo" id="tiempo">25:00</div>
+      <div class="progreso" id="progreso">Respondidas: 0 de 30</div>
+    </section>
+
+    <form id="quizForm"></form>
+
+    <div class="acciones">
+      <button class="btn-principal" type="button" onclick="finalizar()">Finalizar evaluación</button>
+      <button class="btn-secundario" type="button" onclick="reiniciar()">Reiniciar</button>
+      <button class="btn-secundario" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+
+    <section class="resultado" id="resultado">
+      <h2>RESULTADO FINAL</h2>
+      <div class="nota" id="nota">0/30</div>
+      <div class="retro" id="retro"></div>
+      <div class="detalle" id="detalle"></div>
+      <hr style="border:none;border-top:1px solid #d9e4ef;margin:24px 0;">
+      <h3 style="color:#0b4f8a;">Revisión de respuestas</h3>
+      <div id="revision"></div>
+      <div class="mensaje">
+        <b>Mensaje final:</b> Esta evaluación tiene un propósito formativo. La intención no es solo obtener una nota,
+        sino fortalecer la comprensión del uso pedagógico de las TIC, la inclusión, la accesibilidad y la integración curricular
+        para mejorar la práctica docente y la calidad de los aprendizajes.
+      </div>
+    </section>
+  </div>
+
+<script>
+const preguntas = [
+  {
+    enunciado:"¿Cuál es el objetivo principal del documento sobre uso pedagógico de las tecnologías?",
+    opciones:[
+      "Orientar a los docentes sobre el uso pedagógico de las tecnologías educativas",
+      "Eliminar los recursos impresos del aula",
+      "Sustituir completamente la planificación docente",
+      "Reducir el tiempo de clase"
+    ],
+    correcta:0,
+    explicacion:"El documento busca orientar el uso pedagógico de las tecnologías para fortalecer la práctica docente."
+  },
+  {
+    enunciado:"¿Qué se busca propiciar en docentes y estudiantes con las TIC?",
+    opciones:[
+      "El desarrollo de competencias",
+      "El uso exclusivo de redes sociales",
+      "La eliminación del currículo",
+      "La sustitución del docente"
+    ],
+    correcta:0,
+    explicacion:"La introducción resalta el desarrollo de competencias en docentes y estudiantes mediante las TIC."
+  },
+  {
+    enunciado:"Según el documento, la integración curricular de las TIC implica:",
+    opciones:[
+      "Usar tecnología solo cuando haya internet",
+      "Incorporar las tecnologías de manera completa y coherente en el currículo",
+      "Utilizar computadoras únicamente en informática",
+      "Trabajar solo con plataformas privadas"
+    ],
+    correcta:1,
+    explicacion:"Se plantea la integración curricular como un proceso coherente y completo dentro del currículo."
+  },
+  {
+    enunciado:"¿Cuál de las siguientes es una acción del equipo de gestión del centro educativo?",
+    opciones:[
+      "Elaborar e implementar un plan de integración curricular de las TIC",
+      "Usar las TIC solo en actividades recreativas",
+      "Delegar el uso tecnológico únicamente al estudiante",
+      "Suspender los talleres pedagógicos"
+    ],
+    correcta:0,
+    explicacion:"El equipo de gestión debe elaborar e implementar un plan de integración curricular de las TIC."
+  },
+  {
+    enunciado:"¿Qué debe mantener el centro sobre los recursos educativos digitales?",
+    opciones:[
+      "Una lista o registro clasificado por niveles, áreas y grados",
+      "Un inventario solo de libros impresos",
+      "Un archivo secreto sin acceso al docente",
+      "Un control exclusivo para estudiantes"
+    ],
+    correcta:0,
+    explicacion:"El documento orienta a mantener un registro organizado de recursos digitales."
+  },
+  {
+    enunciado:"¿Cuál es una función del maestro de informática educativa o docente de tecnología?",
+    opciones:[
+      "Planificar, implementar y evaluar proyectos educativos innovadores",
+      "Trabajar solo en mantenimiento técnico",
+      "Evitar la coordinación con otros docentes",
+      "Usar la tecnología solo en horario extraescolar"
+    ],
+    correcta:0,
+    explicacion:"Sus funciones incluyen planificar, implementar y evaluar proyectos y actividades integradoras."
+  },
+  {
+    enunciado:"¿Qué debe hacer este personal respecto al profesorado?",
+    opciones:[
+      "Organizar e impartir talleres y capacitación interna",
+      "Limitar el acceso a herramientas digitales",
+      "Sustituir a los docentes de aula",
+      "Aplicar sanciones tecnológicas"
+    ],
+    correcta:0,
+    explicacion:"El documento indica que deben organizar capacitaciones y talleres sobre TIC, IA, STEAM y otros recursos."
+  },
+  {
+    enunciado:"¿Cuál de estas es una competencia fundamental del currículo dominicano mencionada en el documento?",
+    opciones:[
+      "Competencia Científica y Tecnológica",
+      "Competencia Exclusivamente Digital",
+      "Competencia Administrativa",
+      "Competencia Deportiva Virtual"
+    ],
+    correcta:0,
+    explicacion:"La Competencia Científica y Tecnológica aparece entre las competencias fundamentales citadas."
+  },
+  {
+    enunciado:"Según el esquema del diseño curricular, las competencias se relacionan con:",
+    opciones:[
+      "Actividades, contenidos, estrategias de aprendizaje, medios y recursos, y evaluación",
+      "Solo con la evaluación final",
+      "Únicamente con los contenidos",
+      "Solo con las tareas para la casa"
+    ],
+    correcta:0,
+    explicacion:"El esquema del documento vincula competencias con varios componentes del diseño curricular."
+  },
+  {
+    enunciado:"¿Cuál de estos recursos tecnológicos provistos por MINERD se menciona para el nivel inicial?",
+    opciones:[
+      "Robots móvil del nivel inicial",
+      "Solo servidores C3",
+      "Tetrix MAX",
+      "Laboratorio multipoint"
+    ],
+    correcta:0,
+    explicacion:"Para nivel inicial se mencionan robots móvil del nivel inicial, entre otros recursos."
+  },
+  {
+    enunciado:"¿Qué recurso se menciona en el nivel primario?",
+    opciones:[
+      "Wonder Dash Robot",
+      "Solo notebook",
+      "Tetrix PRIME",
+      "Multipoint"
+    ],
+    correcta:0,
+    explicacion:"En el nivel primario aparece Wonder Dash Robot junto a otros recursos."
+  },
+  {
+    enunciado:"¿Cuál de estos recursos se menciona para el nivel secundario?",
+    opciones:[
+      "Lego Mindstorms EV3 Education",
+      "BeetBot",
+      "Solo tabletas",
+      "Únicamente audiolibros"
+    ],
+    correcta:0,
+    explicacion:"En secundaria se citan recursos como Lego Mindstorms EV3, Tetrix y Arduino."
+  },
+  {
+    enunciado:"¿Cuál de los siguientes se presenta como recurso educativo digital?",
+    opciones:[
+      "Simuladores",
+      "Solo pizarras blancas",
+      "Sillas ergonómicas",
+      "Cuadernos rayados"
+    ],
+    correcta:0,
+    explicacion:"Los simuladores aparecen entre las categorías de recursos educativos digitales."
+  },
+  {
+    enunciado:"Antes de usar TIC en el aula, el docente debe:",
+    opciones:[
+      "Identificar necesidades de aprendizaje y el propósito que quiere lograr",
+      "Improvisar según avance la clase",
+      "Aplicar primero una prueba sumativa",
+      "Esperar que el estudiante descubra todo solo"
+    ],
+    correcta:0,
+    explicacion:"En la fase 'Antes' se pide identificar necesidades, propósitos y actividades."
+  },
+  {
+    enunciado:"En la planificación de la clase con TIC se recomienda:",
+    opciones:[
+      "Preparar y probar previamente los recursos tecnológicos y didácticos digitales",
+      "Usar cualquier recurso sin revisión",
+      "Evitar toda adaptación curricular",
+      "Trabajar solo con una herramienta desconocida"
+    ],
+    correcta:0,
+    explicacion:"El documento orienta a preparar y probar los recursos antes de implementarlos."
+  },
+  {
+    enunciado:"Durante el uso de TIC en el aula, el docente debe:",
+    opciones:[
+      "Introducirlas de manera gradual",
+      "Usarlas de forma abrupta y sin guía",
+      "Permitir cualquier uso sin intención pedagógica",
+      "Aplicarlas solo al final de la clase"
+    ],
+    correcta:0,
+    explicacion:"En la fase 'Durante' se recomienda una implementación gradual."
+  },
+  {
+    enunciado:"¿Para qué se recomienda utilizar aplicaciones y recursos web al inicio del trabajo con TIC?",
+    opciones:[
+      "Para la recuperación de saberes previos",
+      "Para sustituir al docente",
+      "Para evitar la participación estudiantil",
+      "Para impedir la evaluación"
+    ],
+    correcta:0,
+    explicacion:"El documento indica que se pueden utilizar para recuperar saberes previos."
+  },
+  {
+    enunciado:"Después de usar TIC en el aula, una acción recomendada es:",
+    opciones:[
+      "Reflexionar sobre lo que funcionó bien y lo que puede mejorarse",
+      "Cerrar el tema sin evaluación",
+      "Cambiar de contenido sin revisar resultados",
+      "Eliminar el recurso utilizado"
+    ],
+    correcta:0,
+    explicacion:"La fase 'Después' incluye reflexión y ajustes técnico-pedagógicos."
+  },
+  {
+    enunciado:"¿Qué propone el DUA en su Principio 1?",
+    opciones:[
+      "Múltiples formas de implicación en el aprendizaje",
+      "Una sola manera de enseñar",
+      "Uso exclusivo del texto escrito",
+      "Aprendizaje homogéneo para todos"
+    ],
+    correcta:0,
+    explicacion:"El Principio 1 del DUA habla de múltiples formas de implicación."
+  },
+  {
+    enunciado:"Para estudiantes con necesidades auditivas, el documento sugiere:",
+    opciones:[
+      "Añadir subtítulos y transcripciones a videos educativos",
+      "Usar solo audios",
+      "Eliminar el video",
+      "Trabajar sin apoyo visual"
+    ],
+    correcta:0,
+    explicacion:"Se recomienda usar subtítulos y transcripciones como apoyo."
+  },
+  {
+    enunciado:"Para estudiantes con dificultades disléxicas, se sugiere:",
+    opciones:[
+      "Usar tipografías diseñadas para dislexia como OpenDyslexic",
+      "Reducir el tamaño de la letra",
+      "Usar textos muy cargados visualmente",
+      "Evitar apoyos digitales"
+    ],
+    correcta:0,
+    explicacion:"El texto menciona OpenDyslexic como ejemplo de apoyo."
+  },
+  {
+    enunciado:"¿Cuáles son los cuatro principios de accesibilidad señalados en el documento?",
+    opciones:[
+      "Perceptible, operable, comprensible y robusto",
+      "Visible, fuerte, rápido y virtual",
+      "Interactivo, dinámico, libre y práctico",
+      "Flexible, digital, seguro y completo"
+    ],
+    correcta:0,
+    explicacion:"El documento cita los principios de accesibilidad web como perceptible, operable, comprensible y robusto."
+  },
+  {
+    enunciado:"Dentro del principio perceptible, una pauta importante es:",
+    opciones:[
+      "Proporcionar texto alternativo",
+      "Ocultar la información visual",
+      "Reducir las opciones de acceso",
+      "Quitar las descripciones de imágenes"
+    ],
+    correcta:0,
+    explicacion:"Texto alternativo es una de las pautas del principio perceptible."
+  },
+  {
+    enunciado:"Dentro del principio operable, el documento indica que se debe:",
+    opciones:[
+      "Evitar contenidos que puedan causar ataques epilépticos o pánico",
+      "Usar recursos con destellos fuertes",
+      "Diseñar navegación confusa",
+      "Limitar el uso del teclado"
+    ],
+    correcta:0,
+    explicacion:"Se advierte no diseñar contenido que pueda causar ataques epilépticos o de pánico."
+  },
+  {
+    enunciado:"El uso pedagógico de la conectividad consiste en:",
+    opciones:[
+      "Aprovechar pedagógicamente la conectividad y los recursos educativos digitales disponibles",
+      "Usar internet solo para entretenimiento",
+      "Conectarse únicamente a redes sociales",
+      "Navegar sin propósito didáctico"
+    ],
+    correcta:0,
+    explicacion:"La conectividad debe aprovecharse con intención pedagógica."
+  },
+  {
+    enunciado:"¿Qué se recomienda en relación con los simuladores en ambientes STEAM?",
+    opciones:[
+      "Conocerlos, practicarlos e incorporarlos a la planificación docente",
+      "Usarlos solo como entretenimiento",
+      "Evitar su relación con el currículo",
+      "Aplicarlos sin orientación previa"
+    ],
+    correcta:0,
+    explicacion:"El documento indica conocer, practicar e incorporar simuladores a la planificación."
+  },
+  {
+    enunciado:"En robótica educativa se recomienda implementar la estrategia de:",
+    opciones:[
+      "Intercambio de roles",
+      "Silencio absoluto",
+      "Trabajo individual obligatorio",
+      "Memorización mecánica"
+    ],
+    correcta:0,
+    explicacion:"Se propone el intercambio de roles: organizador, presentador, redactor, programador y constructor."
+  },
+  {
+    enunciado:"Respecto a la inteligencia artificial, el documento orienta a:",
+    opciones:[
+      "Buscar y analizar información para determinar su profundidad y calidad con fines educativos",
+      "Copiar respuestas sin revisión",
+      "Usarla sin criterios éticos",
+      "Aplicarla solo para entretenimiento"
+    ],
+    correcta:0,
+    explicacion:"Se orienta explorar herramientas de IA y analizar críticamente la información."
+  },
+  {
+    enunciado:"¿Qué se plantea sobre la gamificación?",
+    opciones:[
+      "Establecer sistema de juego, niveles y recompensas",
+      "Eliminar la retroalimentación",
+      "Evitar retos colaborativos",
+      "Usarla sin reglas"
+    ],
+    correcta:0,
+    explicacion:"La gamificación incluye niveles, recompensas, variedad de juegos y progreso visible."
+  },
+  {
+    enunciado:"En el nivel secundario, ¿qué se considera absolutamente necesario al concluir esta etapa?",
+    opciones:[
+      "Que los estudiantes dominen competencias digitales",
+      "Que solo manejen redes sociales",
+      "Que memoricen programas informáticos",
+      "Que dependan totalmente del docente"
+    ],
+    correcta:0,
+    explicacion:"El documento expresa que es absolutamente necesario terminar secundaria con competencias digitales."
+  }
+];
+
+const form = document.getElementById("quizForm");
+const progreso = document.getElementById("progreso");
+const resultado = document.getElementById("resultado");
+let enviado = false;
+let tiempoRestante = 25 * 60;
+let intervalo;
+
+function renderizar(){
+  let html = "";
+  preguntas.forEach((p, i) => {
+    html += `
+      <section class="pregunta">
+        <h3>Pregunta ${i+1}</h3>
+        <div class="enunciado">${p.enunciado}</div>
+        ${p.opciones.map((op, j) => `
+          <label class="opcion">
+            <input type="radio" name="q${i}" value="${j}">
+            ${String.fromCharCode(65+j)}) ${op}
+          </label>
+        `).join("")}
+      </section>
+    `;
+  });
+  form.innerHTML = html;
+
+  form.addEventListener("change", ()=>{
+    const respondidas = preguntas.filter((_,i)=>form.querySelector(`input[name="q${i}"]:checked`)).length;
+    progreso.textContent = `Respondidas: ${respondidas} de ${preguntas.length}`;
+  });
+}
+
+function iniciarTiempo(){
+  const tiempo = document.getElementById("tiempo");
+  intervalo = setInterval(()=>{
+    const min = Math.floor(tiempoRestante/60);
+    const seg = tiempoRestante%60;
+    tiempo.textContent = `${String(min).padStart(2,"0")}:${String(seg).padStart(2,"0")}`;
+    if(tiempoRestante <= 300) tiempo.style.color = "#c62828";
+    if(tiempoRestante <= 0){
+      clearInterval(intervalo);
+      finalizar(true);
+    }
+    tiempoRestante--;
+  },1000);
+}
+
+function mensajeNota(aciertos){
+  if(aciertos >= 27) return "¡Excelente dominio del contenido!";
+  if(aciertos >= 21) return "Muy buen desempeño. Vas por muy buen camino.";
+  if(aciertos >= 15) return "Buen esfuerzo. Conviene repasar algunos apartados del documento.";
+  return "Necesitas reforzar el estudio del documento y sus orientaciones principales.";
+}
+
+function finalizar(automatico=false){
+  if(enviado) return;
+  enviado = true;
+  clearInterval(intervalo);
+
+  let aciertos = 0;
+  let revisionHTML = "";
+
+  preguntas.forEach((p,i)=>{
+    const seleccion = form.querySelector(`input[name="q${i}"]:checked`);
+    const valor = seleccion ? Number(seleccion.value) : null;
+    const correcta = valor === p.correcta;
+    if(correcta) aciertos++;
+
+    revisionHTML += `
+      <div class="revision">
+        <div><b>Pregunta ${i+1}</b> - ${correcta ? '<span class="correcta">Correcta</span>' : '<span class="incorrecta">Incorrecta</span>'}</div>
+        <div style="margin-top:7px;"><b>Respuesta correcta:</b> ${String.fromCharCode(65+p.correcta)}) ${p.opciones[p.correcta]}</div>
+        <div style="margin-top:7px;"><b>Tu respuesta:</b> ${valor !== null ? `${String.fromCharCode(65+valor)}) ${p.opciones[valor]}` : 'No respondida'}</div>
+        <div style="margin-top:8px;color:#4b5563;"><b>Retroalimentación:</b> ${p.explicacion}</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("nota").textContent = `${aciertos}/30`;
+  document.getElementById("retro").textContent = mensajeNota(aciertos);
+  document.getElementById("detalle").textContent = automatico
+    ? "El tiempo terminó y la evaluación se cerró automáticamente."
+    : "La evaluación fue enviada correctamente.";
+  document.getElementById("revision").innerHTML = revisionHTML;
+  resultado.style.display = "block";
+  resultado.scrollIntoView({behavior:"smooth"});
+}
+
+function reiniciar(){
+  if(confirm("¿Deseas reiniciar la evaluación completa?")){
+    enviado = false;
+    tiempoRestante = 25 * 60;
+    document.getElementById("tiempo").style.color = "#0b4f8a";
+    resultado.style.display = "none";
+    renderizar();
+    progreso.textContent = `Respondidas: 0 de ${preguntas.length}`;
+    clearInterval(intervalo);
+    iniciarTiempo();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
+
+renderizar();
+iniciarTiempo();
+</script>
+</body>
+</html>
